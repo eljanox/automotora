@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %} Inventario de Vehículos {% endblock %}
+
+{% block contenido %} 
+
+<div class="card mt-4">
+    <div class="card-header">
+        <a name="" id="" class="btn btn-success" href="{% url 'crear_vehiculo' %}" role="button">
+            <i class="fa-solid fa-plus"></i> Agregar Vehículo
+        </a>
+    </div>
+    <div class="card-body">
+        <h4 class="card-title">Lista de Vehículos</h4>
+        <div class="table-responsive">
+            <table class="table table-primary">
+                <thead>
+                    <tr>
+                        <th scope="col"><i class="fa-solid fa-hashtag"></i> ID</th>
+                        <th scope="col"><i class="fa-solid fa-car"></i> Marca</th>
+                        <th scope="col"><i class="fa-solid fa-road"></i> Modelo</th>
+                        <th scope="col"><i class="fa-solid fa-dollar-sign"></i> Precio</th>
+                        <th scope="col"><i class="fa-solid fa-boxes-stacked"></i> Stock</th>
+                        <th scope="col"><i class="fa-solid fa-bolt"></i> Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for vehiculo in vehiculos %}
+                    <tr>
+                        <td>{{ vehiculo.id }}</td>
+                        <td>{{ vehiculo.marca }}</td>
+                        <td>{{ vehiculo.modelo }}</td>
+                        <td>${{ vehiculo.precio|floatformat:0 }}</td>
+                        <td>{{ vehiculo.stock }}</td>
+                        <td>
+                            <form action="{% url 'eliminar_vehiculo' vehiculo.id %}" method="POST" onsubmit="return confirm('¿Seguro que quieres eliminar este vehículo?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock%}

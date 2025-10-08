@@ -1,0 +1,143 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+    <!-- templates/base.html -->
+
+    <!-- ... tus etiquetas meta y el link de Bootstrap ... -->
+
+    <!-- ======================= INICIO DEL BLOQUE DE ESTILO AUTOMOTRIZ ======================= -->
+    
+    <!-- 1. IMPORTAMOS FUENTES E ICONOS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        /* VARIABLES DE NUESTRO TEMA */
+        :root {
+            --color-fondo: #1a1a1a; /* Carbón oscuro */
+            --color-superficie: #2c2c2c; /* Un gris un poco más claro */
+            --color-texto: #e0e0e0;
+            --color-acento: #007bff; /* Azul eléctrico */
+            --font-titulos: 'Exo 2', sans-serif; /* Fuente tech/deportiva */
+            --font-cuerpo: 'Roboto', sans-serif;
+        }
+
+        /* ESTILO GENERAL DEL CUERPO */
+        body {
+            background-color: var(--color-fondo);
+            font-family: var(--font-cuerpo);
+            color: var(--color-texto);
+        }
+
+        /* NAVBAR MEJORADO */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.7) !important;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--color-acento);
+        }
+        .nav-link {
+            color: var(--color-texto) !important;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--color-acento) !important;
+        }
+
+        /* TÍTULOS CON ESTILO */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-titulos);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* TARJETAS (PARA EL INVENTARIO) */
+        .card {
+            background-color: var(--color-superficie);
+            border: 1px solid #444;
+            color: var(--color-texto);
+        }
+        
+        /* TABLA DE INVENTARIO */
+        .table {
+            color: var(--color-texto);
+        }
+        .table thead {
+            color: var(--color-acento);
+        }
+        .table-primary { /* Anulamos el azul feo de Bootstrap */
+            --bs-table-bg: var(--color-superficie);
+            --bs-table-border-color: #444;
+        }
+
+        /* BOTONES */
+        .btn-success { background-color: var(--color-acento); border-color: var(--color-acento); }
+        .btn-success:hover { background-color: #0056b3; border-color: #0056b3; }
+    </style>
+
+</head>
+    <head>
+        <title>{% block titulo%} {%endblock %}</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <header>
+            <!-- place navbar here -->
+        </header>
+        <main>
+            <nav class="navbar navbar-expand navbar-light bg-light">
+                <div class="nav navbar-nav">
+                    <!-- <a class="nav-item nav-link active" href="#" aria-current="page"
+                        >Home <span class="visually-hidden">(current)</span></a
+                    > -->
+                    <a class="nav-item nav-link active" href="{% url 'inicio' %}">Inicio</a>
+                    <a class="nav-item nav-link active" href="{% url 'inventario' %}">Inventario</a>
+                    <a class="nav-item nav-link active" href="{% url 'nosotros' %}">Nosotros</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        {%block contenido%}  {% endblock %}
+
+                    </div>
+                </div>
+
+            </div>
+            
+        </main>
+        <footer>
+            <!-- place footer here -->
+        </footer>
+        <!-- Bootstrap JavaScript Libraries -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"
+        ></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>

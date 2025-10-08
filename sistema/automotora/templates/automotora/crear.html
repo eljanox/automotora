@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo %} Agregar Vehículo {% endblock %}
+
+{% block contenido%}
+<div class="card mt-4">
+    <div class="card-header">Agregar Vehículo</div>
+    <div class="card-body">
+        <h4 class="card-title">Datos del Vehículo</h4>
+        {% include 'automotora/form.html' %}
+    </div>
+</div>
+{% endblock%}
